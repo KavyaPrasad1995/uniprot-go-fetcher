@@ -64,12 +64,14 @@ This pipeline gives you a ranked shortlist: instead of reviewing hundreds of pro
 
 ## Quick Start
 
+**Step 1: Set up virtual environment and install dependencies**
 ```bash
-# 1. Set up
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+```
 
-# 2. Run the pipeline (apoptotic signaling pathway, default)
+**Step 2: Run the pipeline** (apoptotic signaling pathway, default)
+```bash
 python3 -c "
 import logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -82,7 +84,7 @@ Output files appear in `data/output/`:
 - `go_0097190_proteins.csv` — enriched protein table with network metrics
 - `protein_network.json` — interaction graph (import into Cytoscape or NetworkX)
 
-**Optional — BioGRID enrichment** (richer interaction data):
+**Step 3 (Optional): Add BioGRID API key for richer interaction data**
 ```bash
 cp .env.example .env
 # edit .env and add your BIOGRID_API_KEY (free at webservice.thebiogrid.org)
